@@ -19,10 +19,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.room3.util.TableInfo
 import com.example.flightsearch.R
+import com.example.flightsearch.data.Favorite
 import com.example.flightsearch.data.Flight
 import com.example.flightsearch.ui.icons.flightIcon
 import com.example.flightsearch.ui.icons.flight_takeoff
@@ -57,7 +60,16 @@ private fun HomeBody(
         if (flightList.isEmpty()) {
             Text(
                 text = "No Flights Found",
-                
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(contentPadding)
+            )
+        } else {
+            FavoriteFlightList(
+                flightList = flightList,
+                onRemoveFlight = onRemoveFlight,
+                contentPadding = contentPadding,
+                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small))
             )
         }
     }
@@ -72,7 +84,8 @@ private fun FavoriteFlightList(
     modifier: Modifier = Modifier,
     ) {
     LazyColumn(
-        modifier = modifier
+        modifier = modifier,
+        contentPadding = contentPadding
     ) {
         items(items = flightList) { flight ->
             FavoriteFlightListItem(
@@ -141,7 +154,8 @@ fun FavoriteFlightListPreview() {
     FlightSearchTheme {
         FavoriteFlightList(
             flightList = listOf(Flight("JFK", "FCO"), Flight("MAD", "MEX"), Flight("ABC", "DEF")),
-            onRemoveFlight = {}
+            onRemoveFlight = {},
+            contentPadding = PaddingValues()
         )
     }
 }
